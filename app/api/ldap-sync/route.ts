@@ -45,7 +45,7 @@ function ldapSearch(): Promise<ADUser[]> {
 
         res.on("searchEntry", (entry) => {
           const attr = (name: string) => {
-            const a = entry.ppiAttributes?.find((x: any) => x.type === name) ?? entry.attributes?.find((x: any) => x.type === name);
+            const a = (entry as any).attributes?.find((x: any) => x.type === name);
             const vals = a?.values ?? a?._vals?.map((v: Buffer) => v.toString()) ?? [];
             return vals[0] ?? null;
           };
