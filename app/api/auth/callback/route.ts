@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     {
       cookies: {
         getAll: () => cookieStore.getAll(),
-        setAll: (cookiesToSet) => { cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options)); },
+        setAll: (cookiesToSet: { name: string; value: string; options?: Record<string, unknown> }[]) => { cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options)); },
       },
     }
   );
