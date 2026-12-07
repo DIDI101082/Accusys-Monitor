@@ -1,0 +1,6 @@
+{
+  "regions": ["yul1"],
+  "crons": [
+    { "path": "/api/ldap-sync", "schedule": "0 8 * * *" }
+  ]
+}
